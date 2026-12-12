@@ -82,7 +82,7 @@ export default async function DashboardPage({
       .order("sort_order", { ascending: true }),
     supabase
       .from("business_mandate_round1_results")
-      .select("status, published_at")
+      .select("status")
       .eq("team_id", team.id)
       .maybeSingle(),
   ]);
