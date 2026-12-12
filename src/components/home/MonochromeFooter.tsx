@@ -56,6 +56,7 @@ const quickLinks = [
   { href: "/team", label: "Meet the Team" },
   { label: "Blog", href: "/blog" },
   { href: "/mes", label: "MES" },
+  { href: "/business-mandate", label: "Business Mandate" },
 ];
 
 const locationInfo = {

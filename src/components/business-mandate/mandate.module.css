@@ -1,0 +1,102 @@
+.landing {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-bottom: 2rem;
+}
+
+.heroSection {
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  margin: 0 auto 1.25rem;
+}
+
+.sectionBox,
+.landing > section:not(.heroSection) {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 4.5%);
+}
+
+.landing > section:not(.heroSection) {
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  margin: 0 auto 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .heroSection,
+  .landing > section:not(.heroSection) {
+    width: calc(100% - 4rem);
+    margin-bottom: 1.75rem;
+  }
+}
+
+.sectionBox::before,
+.sectionBox::after,
+.landing > section:not(.heroSection)::before,
+.landing > section:not(.heroSection)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.sectionBox::before,
+.landing > section:not(.heroSection)::before {
+  background: radial-gradient(
+    280px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+    rgb(255 255 255 / 90%),
+    rgb(255 255 255 / 35%) 45%,
+    transparent 75%
+  );
+  opacity: var(--cursor-alpha, 0);
+}
+
+.sectionBox::after,
+.landing > section:not(.heroSection)::after {
+  background: radial-gradient(
+    240px 220% at var(--wave-x, -999px) 50%,
+    rgb(255 255 255 / 88%),
+    rgb(255 255 255 / 32%) 48%,
+    transparent 78%
+  );
+  opacity: var(--wave-alpha, 0);
+}
+
+.reel > span {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  padding: 0;
+}
+.reel > span:first-child {
+  color: #888;
+}
+.reelMotion {
+  filter: grayscale(1);
+}
+.reelFallback {
+  display: none;
+  color: #b0b0b0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reelMotion {
+    display: none;
+  }
+  .reelFallback {
+    display: inline;
+  }
+}
