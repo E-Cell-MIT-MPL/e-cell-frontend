@@ -180,6 +180,40 @@ export default function TeamDashboard({
     const supabase = createClient();
 
     try {
+      let uploadedVideoPath: string | null = null;
+      let uploadedVideoMime: string | null = null;
+      let uploadedVideoSize: number | null = null;
+
+      if (videoFile) {
+        const ext = resolveVideoExtension(videoFile) ?? "mp4";
+        const targetVideoPath = `${teamId}/pitch-video.${ext}`;
+        const mimeType =
+          ext === "webm"
+            ? "video/webm"
+            : ext === "mov"
+              ? "video/quicktime"
+              : "video/mp4";
+
+        setUploadStage("video");
+        const { error: videoUploadError } = await supabase.storage
+          .from("business-mandate-videos")
+          .upload(targetVideoPath, videoFile, {
+            contentType: mimeType,
+            upsert: true,
+          });
+
+        if (videoUploadError) {
+          setFormError(
+            "Could not upload the pitch video. Check the video size (50 MB max) and try again.",
+          );
+          return;
+        }
+
+        uploadedVideoPath = targetVideoPath;
+        uploadedVideoMime = mimeType;
+        uploadedVideoSize = videoFile.size;
+      }
+
       setUploadStage("deck");
       const { error: deckUploadError } = await supabase.storage
         .from("business-mandate-decks")
@@ -193,41 +227,6 @@ export default function TeamDashboard({
           "Could not upload your pitch deck PDF. Check your connection and try again.",
         );
         return;
-      }
-
-      let uploadedVideoPath: string | null = null;
-      let uploadedVideoMime: string | null = null;
-      let uploadedVideoSize: number | null = null;
-
-      if (videoFile) {
-        const ext = resolveVideoExtension(videoFile) ?? "mp4";
-        const targetVideoPath = `${teamId}/pitch-video.${ext}`;
-        const mimeType =
-          videoFile.type ||
-          (ext === "webm"
-            ? "video/webm"
-            : ext === "mov"
-              ? "video/quicktime"
-              : "video/mp4");
-
-        setUploadStage("video");
-        const { error: videoUploadError } = await supabase.storage
-          .from("business-mandate-videos")
-          .upload(targetVideoPath, videoFile, {
-            contentType: mimeType,
-            upsert: true,
-          });
-
-        if (videoUploadError) {
-          setFormError(
-            "Your PDF uploaded, but the pitch video failed to upload. Check the video size (50 MB max) and submit again.",
-          );
-          return;
-        }
-
-        uploadedVideoPath = targetVideoPath;
-        uploadedVideoMime = mimeType;
-        uploadedVideoSize = videoFile.size;
       }
 
       setUploadStage("saving");
