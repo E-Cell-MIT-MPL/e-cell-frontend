@@ -124,11 +124,9 @@ export default async function DashboardPage({
 
 const roundOneResult = resultError
   ? "unavailable"
-  : !result?.published_at
-    ? "pending"
-    : resultStatus.success
-      ? resultStatus.data
-      : "unavailable";
+  : resultStatus.success
+    ? resultStatus.data
+    : "pending";
 
   return (
     <TeamDashboard
