@@ -82,7 +82,7 @@ export default async function DashboardPage({
       .order("sort_order", { ascending: true }),
     supabase
       .from("business_mandate_round1_results")
-      .select("status")
+      .select("status, published_at")
       .eq("team_id", team.id)
       .maybeSingle(),
   ]);
@@ -119,13 +119,16 @@ export default async function DashboardPage({
       : null;
 
   const resultStatus = z
-    .enum(["qualified", "not_qualified"])
-    .safeParse(result?.status);
-  const roundOneResult = resultStatus.success
-    ? resultStatus.data
-    : resultError || result
-      ? "unavailable"
-      : "pending";
+  .enum(["qualified", "not_qualified"])
+  .safeParse(result?.status);
+
+const roundOneResult = resultError
+  ? "unavailable"
+  : !result?.published_at
+    ? "pending"
+    : resultStatus.success
+      ? resultStatus.data
+      : "unavailable";
 
   return (
     <TeamDashboard
