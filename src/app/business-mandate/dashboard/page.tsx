@@ -3,6 +3,10 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import TeamDashboard from "@/components/business-mandate/TeamDashboard";
 import styles from "@/components/business-mandate/mandate.module.css";
+import {
+  defaultProblemStatements,
+  type ProblemStatement,
+} from "@/data/businessMandateCases";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -53,18 +57,67 @@ export default async function DashboardPage({
   const members = roster.safeParse(team.members);
   const [
     { data: decks, error: deckError },
+    { data: videos },
+    { data: submissionRow },
+    { data: dbStatements },
     { data: result, error: resultError },
   ] = await Promise.all([
     supabase.storage
       .from("business-mandate-decks")
       .list(team.id, { limit: 1, search: "pitch-deck.pdf" }),
+    supabase.storage
+      .from("business-mandate-videos")
+      .list(team.id, { limit: 5 }),
+    supabase
+      .from("business_mandate_submissions")
+      .select(
+        "problem_statement_code, problem_statement_title, deck_path, video_path, video_size_bytes, submitted_at",
+      )
+      .eq("team_id", team.id)
+      .maybeSingle(),
+    supabase
+      .from("business_mandate_problem_statements")
+      .select("code, number, track, metric, title, brief, deliverable")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true }),
     supabase
       .from("business_mandate_round1_results")
       .select("status")
       .eq("team_id", team.id)
       .maybeSingle(),
   ]);
+
   const savedDeck = decks?.find((deck) => deck.name === "pitch-deck.pdf");
+  const savedVideo = videos?.find((video) =>
+    /^pitch-video\.(mp4|webm|mov)$/i.test(video.name),
+  );
+  const problemStatements: ProblemStatement[] =
+    dbStatements && dbStatements.length > 0
+      ? dbStatements
+      : defaultProblemStatements;
+
+  const submission = submissionRow
+    ? {
+        problemStatementCode: submissionRow.problem_statement_code,
+        problemStatementTitle: submissionRow.problem_statement_title,
+        deckPath: submissionRow.deck_path,
+        videoPath:
+          submissionRow.video_path ??
+          (savedVideo ? `${team.id}/${savedVideo.name}` : null),
+        videoSizeBytes: submissionRow.video_size_bytes ?? null,
+        submittedAt: submissionRow.submitted_at,
+      }
+    : savedDeck
+      ? {
+          problemStatementCode: null,
+          problemStatementTitle: null,
+          deckPath: `${team.id}/pitch-deck.pdf`,
+          videoPath: savedVideo ? `${team.id}/${savedVideo.name}` : null,
+          videoSizeBytes: null,
+          submittedAt: savedDeck.created_at ?? null,
+        }
+      : null;
+
   const resultStatus = z
     .enum(["qualified", "not_qualified"])
     .safeParse(result?.status);
@@ -77,7 +130,8 @@ export default async function DashboardPage({
   return (
     <TeamDashboard
       teamId={team.id}
-      submittedAt={savedDeck?.created_at ?? null}
+      problemStatements={problemStatements}
+      submission={submission}
       submissionUnavailable={Boolean(deckError)}
       roundOneResult={roundOneResult}
     >

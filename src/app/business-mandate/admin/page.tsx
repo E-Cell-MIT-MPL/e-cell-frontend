@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { z } from "zod";
+import AdminReviewPanel from "@/components/business-mandate/AdminReviewPanel";
 import styles from "@/components/business-mandate/mandate.module.css";
-import { adminPath, getOrganizerSession } from "./access";
 import {
-  downloadDeck,
-  publishResults,
-  saveDecision,
-  signOutOrganizer,
-} from "./actions";
+  defaultProblemStatements,
+  type ProblemStatement,
+} from "@/data/businessMandateCases";
+import { adminPath, getOrganizerSession } from "./access";
+import { publishResults, signOutOrganizer } from "./actions";
 
 export const metadata: Metadata = {
   title: "Organizer dashboard | Business Mandate",
@@ -21,6 +20,11 @@ const reviewList = z.array(
     team_name: z.string(),
     college: z.string(),
     has_deck: z.boolean(),
+    has_video: z.boolean().optional().default(false),
+    video_path: z.string().nullable().optional().default(null),
+    problem_statement_code: z.string().nullable().optional().default(null),
+    problem_statement_title: z.string().nullable().optional().default(null),
+    submitted_at: z.string().nullable().optional().default(null),
     status: z.enum(["qualified", "not_qualified"]).nullable(),
     published_at: z.string().nullable(),
   }),
@@ -46,6 +50,13 @@ const notices = new Map<string, [string, "status" | "alert"]>([
     "download-error",
     ["Could not download the deck. Refresh the page and try again.", "alert"],
   ],
+  [
+    "video-download-error",
+    [
+      "Could not download the pitch video. Refresh the page and try again.",
+      "alert",
+    ],
+  ],
   ["signout-error", ["Could not sign out. Try again.", "alert"]],
 ]);
 
@@ -60,16 +71,38 @@ export default async function OrganizerDashboard({
   searchParams: Promise<{ notice?: string }>;
 }) {
   const supabase = await getOrganizerSession();
-  const { data, error } = await supabase.rpc("business_mandate_review_teams");
+  const [{ data, error }, { data: dbStatements }] = await Promise.all([
+    supabase.rpc("business_mandate_review_teams"),
+    supabase
+      .from("business_mandate_problem_statements")
+      .select("code, number, track, metric, title, brief, deliverable")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true }),
+  ]);
+
   const parsed = reviewList.safeParse(data);
   const { notice } = await searchParams;
   const feedback = notice ? notices.get(notice) : undefined;
   const teams = parsed.success ? parsed.data : [];
+  const problemStatements: ProblemStatement[] =
+    dbStatements && dbStatements.length > 0
+      ? dbStatements
+      : defaultProblemStatements;
+
   const submitted = teams.filter((team) => team.has_deck).length;
+  const videosCount = teams.filter((team) => team.has_video).length;
   const undecided = teams.filter((team) => !team.status).length;
   const drafts = teams.filter(
     (team) => team.status && !team.published_at,
   ).length;
+
+  const statementCounts = problemStatements.map((ps) => ({
+    code: ps.code,
+    number: ps.number,
+    title: ps.title,
+    count: teams.filter((team) => team.problem_statement_code === ps.code)
+      .length,
+  }));
 
   return (
     <main className="mx-auto min-h-[80vh] max-w-6xl px-6 py-12 sm:py-16">
@@ -109,9 +142,9 @@ export default async function OrganizerDashboard({
             className={`${styles.sectionBox} mt-6 p-5 sm:p-6`}
           >
             <h2 id="publish-title" className="text-lg font-semibold">
-              Round 1 results
+              Round 1 overview & results
             </h2>
-            <dl className="mt-3 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-2 gap-4 text-sm sm:grid-cols-5">
               <div>
                 <dt className="text-white/65">Registered teams</dt>
                 <dd className="mt-1 text-xl font-semibold">{teams.length}</dd>
@@ -119,6 +152,10 @@ export default async function OrganizerDashboard({
               <div>
                 <dt className="text-white/65">Decks submitted</dt>
                 <dd className="mt-1 text-xl font-semibold">{submitted}</dd>
+              </div>
+              <div>
+                <dt className="text-white/65">Pitch videos</dt>
+                <dd className="mt-1 text-xl font-semibold">{videosCount}</dd>
               </div>
               <div>
                 <dt className="text-white/65">Awaiting decision</dt>
@@ -129,6 +166,21 @@ export default async function OrganizerDashboard({
                 <dd className="mt-1 text-xl font-semibold">{drafts}</dd>
               </div>
             </dl>
+
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+              {statementCounts.map((item) => (
+                <span
+                  key={item.code}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-3 py-1 text-xs text-white/80"
+                >
+                  <span className="font-mono text-white/55">
+                    CASE {item.number}
+                  </span>
+                  <span className="font-semibold text-white">{item.count}</span>
+                </span>
+              ))}
+            </div>
+
             {undecided > 0 && (
               <p className="mt-4 text-sm text-white/70">
                 Save a decision for every registered team before publishing.
@@ -150,107 +202,11 @@ export default async function OrganizerDashboard({
             )}
           </section>
 
-          <section aria-labelledby="teams-title" className="mt-8">
-            <h2 id="teams-title" className="text-xl font-semibold">
-              Registered teams
-            </h2>
-            {teams.length === 0 ? (
-              <p className="mt-3 text-sm text-white/65">
-                There are no registrations yet.
-              </p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {teams.map((team) => (
-                  <li
-                    key={team.team_id}
-                    data-mandate-box
-                    className={`${styles.sectionBox} grid gap-4 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_minmax(9rem,14rem)_18rem] md:items-center`}
-                  >
-                    <div className="min-w-0">
-                      <h3 className="break-words font-semibold">
-                        {team.team_name}
-                      </h3>
-                      <p className="mt-1 break-words text-sm text-white/65">
-                        {team.college}
-                      </p>
-                    </div>
-                    {team.has_deck ? (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Link
-                          href={`${adminPath}/decks/${team.team_id}`}
-                          prefetch={false}
-                          className={secondaryButton}
-                          aria-label={`Preview deck for ${team.team_name}`}
-                        >
-                          Preview PDF
-                        </Link>
-                        <form action={downloadDeck}>
-                          <input
-                            type="hidden"
-                            name="teamId"
-                            value={team.team_id}
-                          />
-                          <button
-                            type="submit"
-                            className={secondaryButton}
-                            aria-label={`Download deck for ${team.team_name}`}
-                          >
-                            Download PDF
-                          </button>
-                        </form>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-white/65">No deck submitted</p>
-                    )}
-                    {team.published_at ? (
-                      <div className="text-sm">
-                        <p className="font-medium">
-                          {team.status === "qualified"
-                            ? "Qualified"
-                            : "Did not qualify"}
-                        </p>
-                        <p className="mt-1 text-white/65">
-                          {Date.parse(team.published_at) > Date.now()
-                            ? "Scheduled"
-                            : "Published"}
-                        </p>
-                      </div>
-                    ) : (
-                      <form
-                        action={saveDecision}
-                        className="flex flex-wrap items-center gap-2"
-                      >
-                        <input
-                          type="hidden"
-                          name="teamId"
-                          value={team.team_id}
-                        />
-                        <select
-                          key={team.status ?? "pending"}
-                          name="status"
-                          defaultValue={team.status ?? ""}
-                          aria-label={`Round 1 decision for ${team.team_name}`}
-                          required
-                          className="min-w-36 rounded-lg border border-white/25 bg-[#171717] px-3 py-2 text-sm text-white"
-                        >
-                          <option value="">Choose a decision</option>
-                          <option value="qualified">Qualify</option>
-                          <option value="not_qualified">Do not qualify</option>
-                        </select>
-                        <button
-                          type="submit"
-                          className={secondaryButton}
-                          aria-label={`Save draft for ${team.team_name}`}
-                        >
-                          Save draft
-                        </button>
-                      </form>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <AdminReviewPanel
+            teams={teams}
+            problemStatements={problemStatements}
+            adminPath={adminPath}
+          />
         </>
       )}
     </main>

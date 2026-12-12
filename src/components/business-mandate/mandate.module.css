@@ -100,3 +100,82 @@
     display: inline;
   }
 }
+
+.mandateSelect {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 0.75rem;
+  background-color: rgb(14 14 14 / 85%);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-size: max(1rem, 0.9375rem);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mandateSelect:hover {
+  border-color: rgb(255 255 255 / 45%);
+}
+
+.mandateSelect:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 80%);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  .mandateSelect,
+  .mandateSelect::picker(select) {
+    appearance: base-select;
+  }
+
+  .mandateSelect {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mandateSelect::picker(select) {
+    margin-top: 0.45rem;
+    padding: 0.35rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 0.9rem;
+    background: #141414;
+    color: #fff;
+    box-shadow: 0 22px 48px -12px rgb(0 0 0 / 85%);
+    min-width: anchor-size(width);
+  }
+
+  .mandateSelect::picker-icon {
+    color: rgb(255 255 255 / 65%);
+    transition: transform 0.2s ease;
+  }
+
+  .mandateSelect:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  .mandateSelect option {
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .mandateSelect option:hover,
+  .mandateSelect option:focus-visible {
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .mandateSelect option:checked {
+    background: rgb(255 255 255 / 18%);
+  }
+
+  .mandateSelect option::checkmark {
+    color: #fff;
+  }
+}

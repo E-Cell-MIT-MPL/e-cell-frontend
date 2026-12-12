@@ -71,6 +71,40 @@ export async function downloadDeck(form: FormData) {
   redirect(data.signedUrl);
 }
 
+export async function downloadVideo(form: FormData) {
+  const supabase = await getAuthorizedOrganizerSession();
+  const teamId = z.string().uuid().safeParse(form.get("teamId"));
+  if (!teamId.success) redirect(`${adminPath}?notice=video-download-error`);
+
+  const [{ data: submission }, { data: objects }] = await Promise.all([
+    supabase
+      .from("business_mandate_submissions")
+      .select("video_path")
+      .eq("team_id", teamId.data)
+      .maybeSingle(),
+    supabase.storage
+      .from("business-mandate-videos")
+      .list(teamId.data, { limit: 5 }),
+  ]);
+
+  const fallbackName = objects?.find((item) =>
+    /^pitch-video\.(mp4|webm|mov)$/i.test(item.name),
+  )?.name;
+  const videoPath =
+    submission?.video_path ??
+    (fallbackName ? `${teamId.data}/${fallbackName}` : null);
+
+  if (!videoPath) redirect(`${adminPath}?notice=video-download-error`);
+
+  const fileName = videoPath.split("/").pop() ?? "pitch-video.mp4";
+  const { data, error } = await supabase.storage
+    .from("business-mandate-videos")
+    .createSignedUrl(videoPath, 60, { download: fileName });
+
+  if (error || !data) redirect(`${adminPath}?notice=video-download-error`);
+  redirect(data.signedUrl);
+}
+
 export async function signOutOrganizer() {
   const supabase = await getOrganizerSession();
   const { error } = await supabase.auth.signOut({ scope: "local" });
