@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import Link from "next/link";
+import { TeamRosterForm } from "@/components/business-mandate/TeamRegistration";
+import { teamRegistrationClosed } from "@/lib/business-mandate/registration";
+import { registrationDraftKey, registrationDraftSchema } from "@/lib/business-mandate/registration-draft";
 import TeamDashboard from "@/components/business-mandate/TeamDashboard";
 import styles from "@/components/business-mandate/mandate.module.css";
 import {
@@ -56,7 +60,44 @@ export default async function DashboardPage({
       </main>
     );
   }
-  if (!team) redirect("/business-mandate/register");
+  if (!team) {
+    const draft = registrationDraftSchema.safeParse(user.user_metadata[registrationDraftKey]);
+    if (!draft.success) redirect("/business-mandate/register");
+    const registrationClosed = teamRegistrationClosed();
+    return (
+      <main className="mx-auto min-h-[65vh] max-w-4xl px-6 py-16">
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="text-3xl font-bold">Team dashboard</h1>
+          <form action={signOut}>
+            <button className="text-sm underline" type="submit">Sign out</button>
+          </form>
+        </div>
+        <section data-mandate-box className={"mt-6 p-6 sm:p-8 " + styles.sectionBox}>
+          <h2 className="text-2xl font-semibold">{draft.data.team_name}</h2>
+          <p className="mt-2 text-sm text-white/70">{draft.data.college}</p>
+          <p className="mt-1 text-sm text-white/70">
+            Team lead: {draft.data.lead_name} · {user.email} · {draft.data.phone}
+          </p>
+          {registrationClosed ? (
+            <p role="status" className="mt-6 text-white/75">
+              Registration closed before your roster was completed.
+            </p>
+          ) : (
+            <>
+              <Link href="/business-mandate/register?edit=1" className="mt-3 inline-block text-sm underline">
+                Edit team details
+              </Link>
+              <h3 className="mt-8 text-xl font-semibold">Add team members</h3>
+              <p className="mt-2 text-sm text-white/70">
+                Your team must have three or four members, including you. Complete your roster before submitting a pitch deck.
+              </p>
+              <TeamRosterForm />
+            </>
+          )}
+        </section>
+      </main>
+    );
+  }
 
   const { registered, signout } = await searchParams;
   const members = roster.safeParse(team.members);

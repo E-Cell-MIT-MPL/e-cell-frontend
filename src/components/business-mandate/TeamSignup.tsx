@@ -85,8 +85,7 @@ export default function TeamSignup() {
           Register your team
         </h1>
         <p className="mt-5 max-w-sm text-base leading-7 text-white/70">
-          The team lead verifies their email first, then registers all three or
-          four members together.
+          The team lead verifies their email first, then saves the team details and adds members from the dashboard.
         </p>
         <ol
           aria-label="Registration steps"
@@ -135,7 +134,7 @@ export default function TeamSignup() {
             <div className="mt-4 space-y-2 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-sm leading-6 text-white/75">
               <p>
                 Select <strong className="text-white">Confirm my email</strong>{" "}
-                in the message to open the team details form.
+                in the message to continue your registration.
               </p>
               <p>
                 Can’t find it? Check Spam for the email from E-Cell, MIT
