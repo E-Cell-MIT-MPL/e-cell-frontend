@@ -5,7 +5,7 @@ const minimumAge = 24 * 60 * 60 * 1000;
 const execute = process.argv.includes("--delete");
 if (execute && Date.now() < cutoff) throw new Error("Deletion is available only after the Round 1 deadline.");
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const url = process.env.NEXT_PUBLIC_BUSINESS_MANDATE_SUPABASE_URL;
 const secret = process.env.BUSINESS_MANDATE_SUPABASE_SECRET_KEY?.trim();
 if (!url || !secret?.startsWith("sb_secret_")) throw new Error("Set the project URL and server-only Supabase secret.");
 const client = createClient(url, secret, {
