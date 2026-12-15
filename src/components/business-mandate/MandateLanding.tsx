@@ -407,11 +407,75 @@ function Timeline() {
   );
 }
 
-export default function MandateLanding({
-  officialStatements = [],
-}: {
-  officialStatements?: ProblemStatement[];
-}) {
+function LandingProblemStatements() {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{
+    attempt: number;
+    statements: ProblemStatement[] | null;
+  } | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch("/business-mandate/problem-statements", { signal: controller.signal });
+        if (!response.ok) throw new Error("Could not load problem statements.");
+        const statements: ProblemStatement[] = await response.json();
+        if (!controller.signal.aborted) setResult({ attempt, statements });
+      } catch {
+        if (!controller.signal.aborted) setResult({ attempt, statements: null });
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [attempt]);
+
+  const loadState = result?.attempt !== attempt ? "loading" : result.statements ? "ready" : "error";
+  const statements = result?.statements ?? [];
+  return (
+      <section
+        id="problem-statements"
+        data-mandate-box
+        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:px-12 xl:px-20"
+      >
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[.3em] text-white/40">
+            {loadState !== "ready"
+              ? "Round 1 briefs"
+              : statements.length > 0
+                ? `Round 1 official briefs · ${statements.length} ${statements.length === 1 ? "case" : "cases"} live`
+              : "Round 1 briefs coming soon"}
+          </p>
+          <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="text-[clamp(2.5rem,5.5vw,5.2rem)] font-black leading-[.92] tracking-[-.07em]">
+              Problem statements
+            </h2>
+            <p className="max-w-sm text-sm leading-7 text-white/55">
+              {statements.length > 0
+                ? "Review the official Round 1 problem statements and submit your pitch deck from the team dashboard."
+                : loadState === "ready"
+                  ? "Official partner problem statements will be uploaded shortly. Preview the sample warm-up cases below in the meantime."
+                  : null}
+            </p>
+          </div>
+        </Reveal>
+        {loadState === "loading" && (
+          <p role="status" className="mt-6 text-sm text-white/65">Loading problem statements…</p>
+        )}
+        {loadState === "error" && (
+          <div className="mt-6 text-sm text-white/75">
+            <p role="status">Could not load the official problem statements.</p>
+            <button type="button" className="mt-2 underline" onClick={() => setAttempt((current) => current + 1)}>
+              Try again
+            </button>
+          </div>
+        )}
+        {loadState === "ready" && <ProblemStatementsShowcase officialStatements={statements} />}
+      </section>
+  );
+}
+
+export default function MandateLanding() {
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -560,30 +624,7 @@ export default function MandateLanding({
         </Reveal>
       </section>
       <Rounds />
-      <section
-        id="problem-statements"
-        data-mandate-box
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:px-12 xl:px-20"
-      >
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[.3em] text-white/40">
-            {officialStatements.length > 0
-              ? `Round 1 official briefs · ${officialStatements.length} ${officialStatements.length === 1 ? "case" : "cases"} live`
-              : "Round 1 briefs coming soon"}
-          </p>
-          <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="text-[clamp(2.5rem,5.5vw,5.2rem)] font-black leading-[.92] tracking-[-.07em]">
-              Problem statements
-            </h2>
-            <p className="max-w-sm text-sm leading-7 text-white/55">
-              {officialStatements.length > 0
-                ? "Review the official Round 1 problem statements and submit your pitch deck from the team dashboard."
-                : "Official partner problem statements will be uploaded shortly. Preview the sample warm-up cases below in the meantime."}
-            </p>
-          </div>
-        </Reveal>
-        <ProblemStatementsShowcase officialStatements={officialStatements} />
-      </section>
+      <LandingProblemStatements />
       <Timeline />
       <section
         data-mandate-box
