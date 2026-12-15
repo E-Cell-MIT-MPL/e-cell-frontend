@@ -29,10 +29,9 @@ import {
   CardTitle,
 } from "./ui/card";
 import { cn } from "@/lib/utils";
-import type { TokenResponseData } from "@/services/types";
 import { type User } from "@/constants/user";
 
-interface LoginResponseData extends TokenResponseData {
+interface LoginResponseData {
   user: User;
 }
 
@@ -65,8 +64,6 @@ export function LoginForm({
         const response = await loginUser(values);
         if (response?.success && response.payload) {
           const data = response.payload as LoginResponseData;
-          localStorage.setItem("accessToken", data.accessToken);
-          localStorage.setItem("refreshToken", data.refreshToken);
           setUser(data.user);
           router.push("/dashboard");
         }
@@ -88,7 +85,7 @@ export function LoginForm({
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <FormField
                 control={form.control}
                 name="email"

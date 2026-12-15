@@ -1,5 +1,6 @@
 "use client";
 
+import { LEGACY_SUBMISSIONS_API } from "@/services/config";
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
@@ -7,10 +8,11 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
+
 export default function ConceptioPage() {
   const [pitchDeckFile, setPitchDeckFile] = useState<File | null>(null);
   const [pitchVideoFile, setPitchVideoFile] = useState<File | null>(null);
-const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
   const [form, setForm] = useState({
     teamName: "",
     teamLeaderName: "",
@@ -97,7 +99,7 @@ const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
   const timeoutId = setTimeout(() => controller.abort(), 120000);
 
   const response = await fetch(
-    "https://e-cell-backend-v439.onrender.com/submission",
+    `${LEGACY_SUBMISSIONS_API}/submission`,
     {
       method: "POST",
       body: formData,
@@ -112,10 +114,8 @@ const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
       if (response.ok) {
         setMessage("✅ Submission successful!");
      setshowSuccess(true);
-        console.log("Server response:", data);
       } else {
         setMessage(`❌ Error: ${data.message || "Something went wrong"}`);
-        console.error("Error:", data);
       }
     } catch (error) {
       console.error("Network error:", error);
@@ -156,7 +156,7 @@ useEffect(() => {
       <div
         className="min-h-screen flex items-center justify-center overflow-hidden py-20 px-4 fixed inset-0 -z-10"
         style={{
-          backgroundImage: "url('/galaxy.jpg')",
+          backgroundImage: "url('/conceptio-galaxy.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

@@ -1,11 +1,11 @@
-﻿"use client";
+"use client";
 
 import { usePathname } from "next/navigation";
 import CRTWarp from "@/components/CRTWarp";
 import ClinicBackgroundGate from "@/app/business-clinic/ClinicBackgroundGate";
 
 // Routes that render their own background.
-const ROUTES_WITH_OWN_BACKGROUND = ["/mes"];
+const ROUTES_WITH_OWN_BACKGROUND = ["/mes", "/business-mandate"];
 
 export default function GlobalCRTWarpBackground() {
   const pathname = usePathname();

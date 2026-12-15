@@ -19,9 +19,7 @@ export default function LogoutButton() {
     startTransition(async () => {
       try {
         await logoutUser();
-        // Clear local storage
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
+
         // Clear user context
         setUser(null);
         // Redirect to login

@@ -10,7 +10,6 @@ import {
 import { type User } from "@/constants/user";
 import { getCurrentUser } from "@/services/user";
 import { refreshUser } from "@/services/auth";
-import { TokenResponseData } from "@/services/types";
 
 type UserProviderProps = {
   children: React.ReactNode;
@@ -23,6 +22,12 @@ export function UserProvider({ children }: UserProviderProps) {
   useEffect(() => {
     const fetchCurrentUser = async () => {
       try {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+      } catch {
+        // The session uses HttpOnly cookies even when local storage is blocked.
+      }
+      try {
         const response = await getCurrentUser();
         const payload = response?.payload as { user: User };
         setUser(payload.user || null);
@@ -33,11 +38,8 @@ export function UserProvider({ children }: UserProviderProps) {
             setUser(null);
             return;
           }
-          const tokens = tokenResponse.payload as TokenResponseData;
-          localStorage.setItem("accessToken", tokens.accessToken);
-          localStorage.setItem("refreshToken", tokens.refreshToken);
           const response = await getCurrentUser();
-          setUser((response?.payload as User) || null);
+          setUser((response?.payload as { user?: User })?.user ?? null);
         } catch {
           setUser(null);
         }

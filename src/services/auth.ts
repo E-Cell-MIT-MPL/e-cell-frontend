@@ -1,12 +1,11 @@
 import { APIResponse } from "@/services/types";
-import { BASE_URL } from "@/services/config";
 import { type RegisterFormValues } from "@/lib/definitions/register-user-schema";
 import { type LoginFormValues } from "@/lib/definitions/login-user-schema";
 
 export const registerUser = async (
   registerData: RegisterFormValues,
 ): Promise<APIResponse | undefined> => {
-  const response = await fetch(`${BASE_URL}/auth/register`, {
+  const response = await fetch(`/api/legacy-auth/register`, {
     method: "POST",
     body: JSON.stringify(registerData),
     headers: {
@@ -25,7 +24,7 @@ export const registerUser = async (
 export const loginUser = async (
   loginData: LoginFormValues,
 ): Promise<APIResponse | undefined> => {
-  const response = await fetch(`${BASE_URL}/auth/login`, {
+  const response = await fetch(`/api/legacy-auth/login`, {
     method: "POST",
     body: JSON.stringify(loginData),
     headers: {
@@ -40,14 +39,10 @@ export const loginUser = async (
 };
 
 export const refreshUser = async (): Promise<APIResponse | undefined> => {
-  const response = await fetch(`${BASE_URL}/auth/refresh`, {
+  const response = await fetch(`/api/legacy-auth/refresh`, {
     method: "POST",
-    body: JSON.stringify({
-      refreshToken: localStorage.getItem("refreshToken"),
-    }),
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
     },
   });
   const data = (await response.json()) as APIResponse;
@@ -58,11 +53,10 @@ export const refreshUser = async (): Promise<APIResponse | undefined> => {
 };
 
 export const logoutUser = async (): Promise<APIResponse | undefined> => {
-  const response = await fetch(`${BASE_URL}/auth/logout`, {
+  const response = await fetch(`/api/legacy-auth/logout`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
     },
   });
   const data = (await response.json()) as APIResponse;

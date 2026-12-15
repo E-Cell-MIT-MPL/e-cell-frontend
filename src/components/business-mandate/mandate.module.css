@@ -1,0 +1,181 @@
+.landing {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-bottom: 2rem;
+}
+
+.heroSection {
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  margin: 0 auto 1.25rem;
+}
+
+.sectionBox,
+.landing > section:not(.heroSection) {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 4.5%);
+}
+
+.landing > section:not(.heroSection) {
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  margin: 0 auto 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .heroSection,
+  .landing > section:not(.heroSection) {
+    width: calc(100% - 4rem);
+    margin-bottom: 1.75rem;
+  }
+}
+
+.sectionBox::before,
+.sectionBox::after,
+.landing > section:not(.heroSection)::before,
+.landing > section:not(.heroSection)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.sectionBox::before,
+.landing > section:not(.heroSection)::before {
+  background: radial-gradient(
+    280px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+    rgb(255 255 255 / 90%),
+    rgb(255 255 255 / 35%) 45%,
+    transparent 75%
+  );
+  opacity: var(--cursor-alpha, 0);
+}
+
+.sectionBox::after,
+.landing > section:not(.heroSection)::after {
+  background: radial-gradient(
+    240px 220% at var(--wave-x, -999px) 50%,
+    rgb(255 255 255 / 88%),
+    rgb(255 255 255 / 32%) 48%,
+    transparent 78%
+  );
+  opacity: var(--wave-alpha, 0);
+}
+
+.reel > span {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  padding: 0;
+}
+.reel > span:first-child {
+  color: #888;
+}
+.reelMotion {
+  filter: grayscale(1);
+}
+.reelFallback {
+  display: none;
+  color: #b0b0b0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reelMotion {
+    display: none;
+  }
+  .reelFallback {
+    display: inline;
+  }
+}
+
+.mandateSelect {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 0.75rem;
+  background-color: rgb(14 14 14 / 85%);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-size: max(1rem, 0.9375rem);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mandateSelect:hover {
+  border-color: rgb(255 255 255 / 45%);
+}
+
+.mandateSelect:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 80%);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  .mandateSelect,
+  .mandateSelect::picker(select) {
+    appearance: base-select;
+  }
+
+  .mandateSelect {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mandateSelect::picker(select) {
+    margin-top: 0.45rem;
+    padding: 0.35rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 0.9rem;
+    background: #141414;
+    color: #fff;
+    box-shadow: 0 22px 48px -12px rgb(0 0 0 / 85%);
+    min-width: anchor-size(width);
+  }
+
+  .mandateSelect::picker-icon {
+    color: rgb(255 255 255 / 65%);
+    transition: transform 0.2s ease;
+  }
+
+  .mandateSelect:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  .mandateSelect option {
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .mandateSelect option:hover,
+  .mandateSelect option:focus-visible {
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .mandateSelect option:checked {
+    background: rgb(255 255 255 / 18%);
+  }
+
+  .mandateSelect option::checkmark {
+    color: #fff;
+  }
+}

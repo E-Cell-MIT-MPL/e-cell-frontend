@@ -93,7 +93,7 @@ export default function WhoWeAreSection() {
             >
               <div className="relative w-full h-full aspect-[4/3]">
                 <Image
-                  src="/group1.jpg"
+                  src="/group1.webp"
                   alt="E-Cell MIT Manipal team"
                   fill
                   className="object-cover brightness-95 group-hover:brightness-100 transition-all duration-700 ease-in-out"
@@ -112,7 +112,7 @@ export default function WhoWeAreSection() {
             >
               <div className="relative w-full h-full aspect-[4/3]">
                 <Image
-                  src="/group2.jpg"
+                  src="/group2.webp"
                   alt="E-Cell MIT Manipal members"
                   fill
                   className="object-cover brightness-95 group-hover:brightness-100 transition-all duration-700 ease-in-out"

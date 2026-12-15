@@ -13,6 +13,7 @@ const navLinks = [
   { label: "Blogs", href: "/blog" },
   { label: "The Team", href: "/team" },
   { label: "MES", href: "/mes" },
+  { label: "Business Mandate", href: "/business-mandate" },
 ] as const;
 
 export default function Navbar({
@@ -82,7 +83,7 @@ export default function Navbar({
       {/* ── Fixed Floating Glass Island ── */}
       <div className="fixed top-3.5 sm:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
         <header
-          className={`pointer-events-auto w-full max-w-5xl rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between glass-pill ${scrolled ? "glass-pill-scrolled" : ""
+          className={`pointer-events-auto w-full max-w-6xl rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between glass-pill ${scrolled ? "glass-pill-scrolled" : ""
             }`}
         >
           {/* Logo */}
@@ -112,7 +113,7 @@ export default function Navbar({
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -155,7 +156,7 @@ export default function Navbar({
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden p-2 rounded-full hover:bg-white/[0.1] text-white/70 hover:text-white transition-colors duration-200 flex flex-col items-center justify-center gap-1.5 mr-1"
+            className="xl:hidden p-2 rounded-full hover:bg-white/[0.1] text-white/70 hover:text-white transition-colors duration-200 flex flex-col items-center justify-center gap-1.5 mr-1"
             aria-label="Open menu"
           >
             <span className="block w-4 h-[1.5px] bg-current rounded-full" />
@@ -166,14 +167,14 @@ export default function Navbar({
 
       {/* ── Mobile Glass Drawer ── */}
       <div
-        className={`fixed inset-0 z-[60] bg-black/80 backdrop-blur-md lg:hidden transition-opacity duration-300 ${sidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-[60] bg-black/80 backdrop-blur-md xl:hidden transition-opacity duration-300 ${sidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
         onClick={() => setSidebarOpen(false)}
         aria-hidden="true"
       />
 
       <div
-        className={`fixed top-0 right-0 bottom-0 z-[70] w-[80vw] max-w-[320px] bg-[#0c0c0c] border-l border-white/[0.12] lg:hidden flex flex-col transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${sidebarOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 bottom-0 z-[70] w-[80vw] max-w-[320px] bg-[#0c0c0c] border-l border-white/[0.12] xl:hidden flex flex-col transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${sidebarOpen ? "translate-x-0" : "translate-x-full"
           }`}
         role="dialog"
         aria-modal="true"
