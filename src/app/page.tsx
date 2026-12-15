@@ -1,8 +1,10 @@
+
 import { Suspense } from "react";
 import ScrollToTop from "@/components/ScrollToTop";
 
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HeroSection from "@/components/home/HeroSection";
+import InnovationMelaSection from "@/components/home/InnovationMelaSection";
 import WhoWeAreSection from "@/components/home/WhoWeAreSection";
 import JourneySection from "@/components/home/JourneySection";
 import StatsSection from "@/components/home/StatsSection";
@@ -30,27 +32,30 @@ export default function HomePage() {
         {/* 1. Full-screen video hero */}
         <HeroSection />
 
-        {/* 2. Who We Are */}
+        {/* 2. Innovation Mela 2027 */}
+        <InnovationMelaSection />
+
+        {/* 3. Who We Are */}
         <Suspense fallback={<div className="h-screen bg-black" />}>
           <WhoWeAreSection />
         </Suspense>
 
-        {/* 3. From Idea to Venture */}
+        {/* 4. From Idea to Venture */}
         <Suspense fallback={<div className="h-64 bg-[#0a0a0a]" />}>
           <JourneySection />
         </Suspense>
 
-        {/* 4. Results That Matter */}
+        {/* 5. Results That Matter */}
         <Suspense fallback={<div className="h-64 bg-black" />}>
           <StatsSection />
         </Suspense>
 
-        {/* 5. MES Spotlight — Past speakers */}
+        {/* 6. MES Spotlight — Past speakers */}
         <Suspense fallback={<div className="h-96 bg-[#080808]" />}>
           <SpeakersSection />
         </Suspense>
 
-        {/* 6. What We Do */}
+        {/* 7. What We Do */}
         <Suspense fallback={<div className="h-96 bg-black/50" />}>
           <InitiativesSection />
         </Suspense>
