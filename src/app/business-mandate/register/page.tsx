@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import TeamRegistration from "@/components/business-mandate/TeamRegistration";
 import TeamSignup from "@/components/business-mandate/TeamSignup";
 import Link from "next/link";
+import { registrationDraftKey, registrationDraftSchema } from "@/lib/business-mandate/registration-draft";
 import { teamRegistrationClosed } from "@/lib/business-mandate/registration";
 import { createClient } from "@/lib/supabase/server";
 
@@ -11,16 +12,19 @@ export const metadata: Metadata = {
   description: "Register a college team for Business Mandate at MES 2027.",
 };
 
-export default async function RegisterPage() {
+export default async function RegisterPage({ searchParams }: {
+  searchParams: Promise<{ edit?: string }>;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const draft = registrationDraftSchema.safeParse(user?.user_metadata[registrationDraftKey]);
   if (user?.email_confirmed_at) {
     const { data: team } = await supabase.from("business_mandate_teams")
       .select("id").eq("lead_user_id", user.id).maybeSingle();
-    if (team) redirect("/business-mandate/dashboard");
+    if (team || (draft.success && (await searchParams).edit !== "1")) redirect("/business-mandate/dashboard");
   }
 
   if (teamRegistrationClosed()) {
@@ -33,5 +37,5 @@ export default async function RegisterPage() {
     );
   }
 
-  return user?.email_confirmed_at ? <TeamRegistration /> : <TeamSignup />;
+  return user?.email_confirmed_at ? <TeamRegistration draft={draft.data} /> : <TeamSignup />;
 }

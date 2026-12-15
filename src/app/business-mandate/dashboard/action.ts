@@ -1,6 +1,6 @@
 "use server";
 
-import { createClient as createPrivilegedClient } from "@supabase/supabase-js";
+import { createBusinessMandateServerClient } from "@/lib/business-mandate/server-client";
 import { PDFDocument } from "pdf-lib";
 import { z } from "zod";
 import { DECK_MAX_BYTES, VIDEO_MAX_BYTES, ACCEPTED_VIDEO_MIME_TO_EXT } from "@/data/businessMandateCases";
@@ -33,7 +33,8 @@ export async function finalizeRoundOneSubmission(input: z.input<typeof inputSche
     .select("id")
     .eq("lead_user_id", user.id)
     .maybeSingle();
-  if (teamError || !team) return { error: "Could not verify the registered team. Try again." };
+  if (teamError) return { error: "Could not verify the registered team. Try again." };
+  if (!team) return { error: "Complete your team registration before submitting a pitch deck." };
 
   const checkExisting = () => supabase
     .from("business_mandate_submissions")
@@ -126,18 +127,7 @@ export async function finalizeRoundOneSubmission(input: z.input<typeof inputSche
     }
   }
 
-  const service = createPrivilegedClient(process.env.NEXT_PUBLIC_BUSINESS_MANDATE_SUPABASE_URL!, serverKey, {
-    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
-    global: {
-      // Supabase secret API keys are opaque and belong in apikey, without a bearer token.
-      fetch: (input, init) => {
-        const headers = new Headers(init?.headers);
-        headers.delete("authorization");
-        headers.set("apikey", serverKey);
-        return fetch(input, { ...init, headers });
-      },
-    },
-  });
+  const service = createBusinessMandateServerClient(serverKey);
   const { error, status } = await service.from("business_mandate_submissions").insert({
     team_id: team.id,
     problem_statement_code: statement.data.code,

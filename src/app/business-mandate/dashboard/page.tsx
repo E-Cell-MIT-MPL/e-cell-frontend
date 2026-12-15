@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import Link from "next/link";
+import { TeamRosterForm } from "@/components/business-mandate/TeamRegistration";
+import { teamRegistrationClosed } from "@/lib/business-mandate/registration";
+import { registrationDraftKey, registrationDraftSchema } from "@/lib/business-mandate/registration-draft";
 import TeamDashboard from "@/components/business-mandate/TeamDashboard";
 import styles from "@/components/business-mandate/mandate.module.css";
 import {
@@ -11,6 +15,7 @@ import {
 } from "@/data/businessMandateCases";
 import { roundOneSubmissionClosed } from "@/lib/business-mandate/round-one";
 import { createClient } from "@/lib/supabase/server";
+import { createBusinessMandateServerClient } from "@/lib/business-mandate/server-client";
 
 export const maxDuration = 60;
 
@@ -56,23 +61,31 @@ export default async function DashboardPage({
       </main>
     );
   }
-  if (!team) redirect("/business-mandate/register");
+  const savedDraft = registrationDraftSchema.safeParse(user.user_metadata[registrationDraftKey]);
+  const details = team ?? savedDraft.data;
+  if (!details) redirect("/business-mandate/register");
 
   const { registered, signout } = await searchParams;
-  const members = roster.safeParse(team.members);
+  const members = roster.safeParse(team?.members);
+  const serverKey = process.env.BUSINESS_MANDATE_SUPABASE_SECRET_KEY?.trim();
+  // The updates table's viewer policy requires a registered team. Verified
+  // leads with a saved draft get the same limited announcement list here.
+  const updatesClient = !team && serverKey?.startsWith("sb_secret_")
+    ? createBusinessMandateServerClient(serverKey)
+    : supabase;
   const [
     { data: submissionRow, error: submissionError },
     { data: dbStatements },
     { data: dbUpdates },
     { data: result, error: resultError },
   ] = await Promise.all([
-    supabase
+    team ? supabase
       .from("business_mandate_submissions")
       .select(
         "problem_statement_code, problem_statement_title, deck_path, video_path, video_size_bytes, submitted_at",
       )
       .eq("team_id", team.id)
-      .maybeSingle(),
+      .maybeSingle() : { data: null, error: null },
     supabase
       .from("business_mandate_problem_statements")
       .select(
@@ -81,17 +94,17 @@ export default async function DashboardPage({
       .eq("is_active", true)
       .eq("is_published", true)
       .order("sort_order", { ascending: true }),
-    supabase
+    updatesClient
       .from("business_mandate_updates")
       .select("id, title, message, category, created_at")
       .order("created_at", { ascending: false })
       .limit(20),
-    supabase
+    team ? supabase
       .from("business_mandate_round1_results")
       .select("status")
       .eq("team_id", team.id)
       .lte("published_at", new Date().toISOString())
-      .maybeSingle(),
+      .maybeSingle() : { data: null, error: null },
   ]);
 
   const problemStatements: ProblemStatement[] = (dbStatements ?? []).map(
@@ -141,10 +154,12 @@ const roundOneResult = resultError
     : "pending";
 
   const serverTime = Date.now();
+  const registrationClosed = teamRegistrationClosed(serverTime);
 
   return (
     <TeamDashboard
-      teamId={team.id}
+      teamId={team?.id ?? null}
+      registrationClosed={registrationClosed}
       problemStatements={problemStatements}
       updates={updates}
       submission={submission}
@@ -153,7 +168,7 @@ const roundOneResult = resultError
       submissionsClosed={roundOneSubmissionClosed(serverTime)}
       roundOneResult={roundOneResult}
     >
-      {registered === "1" && (
+      {team && registered === "1" && (
         <div
           role="status"
           className="mt-5 space-y-1.5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100"
@@ -178,12 +193,12 @@ const roundOneResult = resultError
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-sm text-white/60">Registered team</p>
+            <p className="text-sm text-white/60">{team ? "Registered team" : "Registration incomplete"}</p>
             <h2
               id="saved-team-title"
               className="mt-1 break-words text-2xl font-bold"
             >
-              {team.team_name}
+              {details.team_name}
             </h2>
           </div>
           <form action={signOut}>
@@ -198,13 +213,38 @@ const roundOneResult = resultError
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-white/60">College</dt>
-            <dd className="break-words">{team.college}</dd>
+            <dd className="break-words">{details.college}</dd>
           </div>
           <div>
             <dt className="text-white/60">Lead phone</dt>
-            <dd>{team.phone}</dd>
+            <dd>{details.phone}</dd>
           </div>
         </dl>
+        {!team && savedDraft.success && (
+          <div id="complete-registration" className="mt-5 scroll-mt-32 border-t border-white/15 pt-4">
+            <p className="text-sm text-white/70">
+              Team lead: {savedDraft.data.lead_name} · {user.email}
+            </p>
+            {registrationClosed ? (
+              <p role="status" className="mt-4 text-sm text-white/75">
+                Registration closed before your roster was completed. This team cannot submit a pitch deck.
+              </p>
+            ) : (
+              <>
+                <Link href="/business-mandate/register?edit=1" className="mt-3 inline-block text-sm underline">
+                  Edit team details
+                </Link>
+                <h3 className="mt-6 text-xl font-semibold">Add team members</h3>
+                <p className="mt-2 text-sm text-white/70">
+                  Your team must have three or four members, including you. Save your roster to unlock submission.
+                </p>
+                <TeamRosterForm />
+              </>
+            )}
+          </div>
+        )}
+        {team && (
+          <>
         <h3 className="mt-5 border-t border-white/15 pt-4 text-sm font-semibold">
           Team members
         </h3>
@@ -228,6 +268,8 @@ const roundOneResult = resultError
           <p className="mt-2 text-sm text-white/70">
             The saved roster could not be displayed.
           </p>
+        )}
+          </>
         )}
       </section>
     </TeamDashboard>
