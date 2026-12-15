@@ -63,6 +63,7 @@ export type TeamSubmissionSummary = {
 export default function TeamDashboard({
   children,
   teamId,
+  registrationClosed,
   problemStatements,
   updates = [],
   submission,
@@ -72,7 +73,8 @@ export default function TeamDashboard({
   roundOneResult,
 }: {
   children: ReactNode;
-  teamId: string;
+  teamId: string | null;
+  registrationClosed: boolean;
   problemStatements: ProblemStatement[];
   updates?: TeamUpdate[];
   submission: TeamSubmissionSummary | null;
@@ -175,7 +177,7 @@ export default function TeamDashboard({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (uploadInFlight.current || awaitingReceipt || hasSubmission || submissionUnavailable || !statementsOpen)
+    if (!teamId || uploadInFlight.current || awaitingReceipt || hasSubmission || submissionUnavailable || !statementsOpen)
       return;
     if (submissionsClosed || deadlineClosed || roundOneSubmissionClosed(Date.now() + clockOffset.current)) {
       setDeadlineClosed(true);
@@ -562,6 +564,19 @@ export default function TeamDashboard({
                       className="max-h-96 w-full rounded-xl bg-black"
                     />
                   </div>
+                )}
+              </div>
+            ) : !teamId ? (
+              <div className="mt-5 space-y-2 text-sm text-white/75">
+                <p role="status">
+                  {registrationClosed
+                    ? "Registration closed before your roster was completed. Your team cannot submit a pitch deck."
+                    : "Complete your team roster to unlock pitch deck submission."}
+                </p>
+                {!registrationClosed && (
+                  <a href="#complete-registration" className="inline-block underline">
+                    Add team members
+                  </a>
                 )}
               </div>
             ) : submissionUnavailable ? (
@@ -1062,7 +1077,12 @@ export default function TeamDashboard({
                 Could not load your result. Refresh the page to try again.
               </p>
             )}
-            {roundOneResult === "pending" && (
+            {!teamId && (
+              <p className="mt-4 text-sm text-white/70">
+                There is no Round 1 result for this team. Results are posted for teams that submit a pitch deck.
+              </p>
+            )}
+            {teamId && roundOneResult === "pending" && (
               <p className="mt-4 text-sm text-white/70">
                 Your result will appear here once published. Round 1 results are
                 scheduled for 15 January 2027.
