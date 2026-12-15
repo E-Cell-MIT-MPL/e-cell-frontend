@@ -22,7 +22,7 @@ of [Entrepreneurship Cell, MIT Manipal](https://www.ecellmit.in/)
 | `src/lib/`        | Shared utilities                                   |
 | `src/data/`       | Constant data needed throughout the website        |
 | `public/`         | Serve static files in production (Not recommended) |
-| `.env.example`    | NA, might needed in future                         |
+| `.env.example`    | Local environment variable template                |
 
 ---
 
@@ -30,22 +30,21 @@ of [Entrepreneurship Cell, MIT Manipal](https://www.ecellmit.in/)
 
 ### Dependencies
 
-- Node.js (preferably LTS version)
-- pnpm (or NPM/Yarn, but `pnpm` is used by default)
-
-## Setup Steps
-
-First, run the development server:
+Use Node.js 24 and npm. Copy `.env.example` to `.env.local` and fill in the applicable values.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+
+For Business Mandate, keep the Supabase URL and publishable key from the same project. Set the Supabase secret and Gmail SMTP values only in server-side environments. In Supabase Auth URL Configuration, allow the signup and recovery callbacks for every trusted deployment origin:
+
+- `/business-mandate/auth/confirm`
+- `/business-mandate/auth/recovery`
+
+Use the deployment’s own origin when starting signup or password recovery. For recovery, use the standard Supabase recovery link or a template with a `token_hash` and `type=recovery` that points to the same callback.
+
+Before publishing, run `npm run lint`, `npm test`, `npx tsc --noEmit`, and `npm run build`.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

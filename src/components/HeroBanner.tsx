@@ -29,7 +29,7 @@ export const HeroBanner: React.FC = () => {
     <header className="w-full relative">
       <div className="relative w-full h-[900px]">
         <Image
-          src="/image.png"
+          src="/ipc-hero.webp"
           alt="Starry background with landscape"
           fill
           className="object-cover"

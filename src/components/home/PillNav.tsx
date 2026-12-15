@@ -197,7 +197,7 @@ export default function PillNav({
   return (
     <div className={`relative w-full flex items-center justify-between md:justify-start ${className}`} style={cssVars}>
       {/* Logo button */}
-      <a
+      <Link
         href="/"
         aria-label="Home"
         onMouseEnter={handleLogoEnter}
@@ -205,7 +205,6 @@ export default function PillNav({
         className="rounded-full p-1.5 inline-flex items-center justify-center overflow-hidden flex-shrink-0"
         style={{ width: "var(--nav-h)", height: "var(--nav-h)", background: "var(--base)" }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logo}
           alt={logoAlt}
@@ -213,7 +212,7 @@ export default function PillNav({
           className="w-full h-full object-contain block"
           style={{ filter: "brightness(0) invert(1)" }}
         />
-      </a>
+      </Link>
 
       {/* Desktop nav pills */}
       <div

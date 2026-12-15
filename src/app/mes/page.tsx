@@ -48,6 +48,14 @@ export default function MESPage() {
           groups={mesEventGroups2026}
         />
 
+        <section className="relative mx-6 my-16 overflow-hidden rounded-3xl border border-white/20 bg-white/[.06] px-7 py-14 text-white md:mx-12 md:px-14">
+          <p className="text-xs font-semibold uppercase tracking-[.28em] text-white/45">MES 2027 · COMPETITION</p>
+          <div className="mt-7 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div><h2 className="text-5xl font-black leading-[.9] tracking-[-.07em] md:text-7xl">BUSINESS<br/><span className="text-white/35">MANDATE.</span></h2><p className="mt-6 max-w-xl text-sm leading-7 text-white/55">An inter-college business competition. Three rounds, real-world company challenges and a ₹45,000 prize pool.</p></div>
+            <Link href="/business-mandate" className="w-fit rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/80">Explore Business Mandate</Link>
+          </div>
+        </section>
+
         <div className="px-6 pb-12">
           <ScrollReveal once={false}>
             <MESFeatureCards />

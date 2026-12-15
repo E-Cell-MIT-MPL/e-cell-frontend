@@ -81,7 +81,7 @@ export default function HeroSection() {
         className="absolute inset-0 w-full h-full object-cover"
         style={{ filter: "contrast(1.1) brightness(1.05)", opacity: 0.9 }}
       >
-        <source src="/hero-video.mp4" type="video/mp4" />
+        <source src="/home-hero-loop.mp4" type="video/mp4" />
       </video>
 
       {/* Film grain overlay — animated */}

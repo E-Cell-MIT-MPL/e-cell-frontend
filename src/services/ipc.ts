@@ -1,11 +1,11 @@
 import { type RegisterIPCFormValues } from "@/lib/definitions/register-ipc-schema";
-import { BASE_URL } from "@/services/config";
+import { LEGACY_SUBMISSIONS_API } from "@/services/config";
 import { APIResponse } from "@/services/types";
 
 export const registerForIPC = async (
   ipcData: RegisterIPCFormValues,
 ): Promise<APIResponse | undefined> => {
-  const response = await fetch('https://e-cell-backend-v439.onrender.com/ipc/register', {
+  const response = await fetch(`${LEGACY_SUBMISSIONS_API}/ipc/register`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Business Clinic", href: "/business-clinic" },
   { label: "Blogs", href: "/blog" },
   { label: "MES", href: "/mes" },
+  { label: "Business Mandate", href: "/business-mandate" },
 ] as const;
 
 export default function HomeNavbar() {
@@ -74,7 +75,7 @@ export default function HomeNavbar() {
       {/* ── Fixed Floating Pill Header ── */}
       <div className="fixed top-4 sm:top-6 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
         <header
-          className={`pointer-events-auto w-full max-w-4xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between rb-nav-pill ${
+          className={`pointer-events-auto w-full max-w-6xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between rb-nav-pill ${
             scrolled ? "rb-nav-pill-scrolled" : ""
           }`}
         >
@@ -100,7 +101,7 @@ export default function HomeNavbar() {
           </Link>
 
           {/* Center / Right Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+          <nav className="hidden xl:flex items-center gap-1.5 lg:gap-2">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -132,7 +133,7 @@ export default function HomeNavbar() {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setSidebarOpen(true)}
-            className="md:hidden p-2 rounded-full hover:bg-white/[0.1] text-white/70 hover:text-white transition-colors flex flex-col items-center justify-center gap-1"
+            className="xl:hidden p-2 rounded-full hover:bg-white/[0.1] text-white/70 hover:text-white transition-colors flex flex-col items-center justify-center gap-1"
             aria-label="Open menu"
           >
             <span className="block w-4 h-[1.5px] bg-current rounded-full" />
@@ -143,7 +144,7 @@ export default function HomeNavbar() {
 
       {/* ── Mobile Drawer ── */}
       <div
-        className={`fixed inset-0 z-[60] bg-black/80 backdrop-blur-md md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[60] bg-black/80 backdrop-blur-md xl:hidden transition-opacity duration-300 ${
           sidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setSidebarOpen(false)}
@@ -151,7 +152,7 @@ export default function HomeNavbar() {
       />
 
       <div
-        className={`fixed top-0 right-0 bottom-0 z-[70] w-[75vw] max-w-[290px] bg-[#0f0f0f] border-l border-white/[0.12] md:hidden flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 z-[70] w-[75vw] max-w-[290px] bg-[#0f0f0f] border-l border-white/[0.12] xl:hidden flex flex-col transition-transform duration-300 ease-out ${
           sidebarOpen ? "translate-x-0" : "translate-x-full"
         }`}
         role="dialog"
