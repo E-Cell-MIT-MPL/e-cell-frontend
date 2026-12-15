@@ -28,12 +28,12 @@ export default function TeamSignup() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
-  const [complete, setComplete] = useState(false);
+  const [outcome, setOutcome] = useState<"confirmation" | "existing" | null>(null);
   const confirmationHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (complete) confirmationHeading.current?.focus();
-  }, [complete]);
+    if (outcome) confirmationHeading.current?.focus();
+  }, [outcome]);
 
   async function signUp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,11 +49,20 @@ export default function TeamSignup() {
         "/business-mandate/auth/confirm",
         getSiteOrigin(window.location.origin),
       );
-      const { error: signupError } = await createClient().auth.signUp({
+      const { data, error: signupError } = await createClient().auth.signUp({
         email: submittedEmail,
         password: String(form.get("password")),
         options: { emailRedirectTo: callback.toString() },
       });
+
+      if (
+        signupError?.code === "user_already_exists" ||
+        signupError?.code === "email_exists" ||
+        (!signupError && data.user?.identities?.length === 0)
+      ) {
+        setOutcome("existing");
+        return;
+      }
 
       if (signupError) {
         setError(
@@ -64,7 +73,7 @@ export default function TeamSignup() {
       }
 
       setEmail(submittedEmail);
-      setComplete(true);
+      setOutcome("confirmation");
     } catch {
       setError("We couldn’t reach the signup service. Try again in a moment.");
     } finally {
@@ -117,7 +126,32 @@ export default function TeamSignup() {
         data-mandate-box
         className={`${styles.sectionBox} min-w-0 p-6 sm:p-8`}
       >
-        {complete ? (
+        {outcome === "existing" ? (
+          <>
+            <h2
+              id="signup-title"
+              ref={confirmationHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold tracking-tight sm:text-3xl"
+            >
+              You already have an account
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-white/75">
+              This email is already registered for Business Mandate. Sign in to continue your registration or open your team dashboard.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
+              <Link href="/business-mandate/login" className="rounded-xl bg-white px-4 py-3 font-semibold text-black hover:bg-white/85">
+                Sign in
+              </Link>
+              <Link href="/business-mandate/recover" className="underline underline-offset-4">
+                Reset password
+              </Link>
+              <button type="button" onClick={() => setOutcome(null)} className="text-white/75 underline underline-offset-4">
+                Use a different email
+              </button>
+            </div>
+          </>
+        ) : outcome === "confirmation" ? (
           <>
             <h2
               id="signup-title"
@@ -144,7 +178,7 @@ export default function TeamSignup() {
             </div>
             <button
               type="button"
-              onClick={() => setComplete(false)}
+              onClick={() => setOutcome(null)}
               className="mt-4 text-sm font-medium text-white/80 underline underline-offset-4 hover:text-white"
             >
               Use a different email
