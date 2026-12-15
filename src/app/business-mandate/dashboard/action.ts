@@ -126,7 +126,7 @@ export async function finalizeRoundOneSubmission(input: z.input<typeof inputSche
     }
   }
 
-  const service = createPrivilegedClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, serverKey, {
+  const service = createPrivilegedClient(process.env.NEXT_PUBLIC_BUSINESS_MANDATE_SUPABASE_URL!, serverKey, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     global: {
       // Supabase secret API keys are opaque and belong in apikey, without a bearer token.
