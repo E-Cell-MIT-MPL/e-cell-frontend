@@ -1,11 +1,10 @@
-
 .page {
   min-height: 100vh;
-  color: #f8fafc;
+  color: #fff;
   background:
-    radial-gradient(ellipse at 10% 10%, rgba(79, 70, 229, 0.2), transparent 38%),
-    radial-gradient(ellipse at 90% 70%, rgba(14, 165, 233, 0.12), transparent 35%),
-    #070b1b;
+    radial-gradient(ellipse at 10% 10%, rgba(255, 255, 255, 0.09), transparent 38%),
+    radial-gradient(ellipse at 90% 70%, rgba(255, 255, 255, 0.05), transparent 35%),
+    #000;
 }
 
 .wrapper {
@@ -16,22 +15,25 @@
 
 .heading {
   text-align: center;
-  margin-bottom: 38px;
+  margin-bottom: 48px;
 }
 
 .eyebrow {
-  color: #a5b4fc;
+  color: rgba(255, 255, 255, 0.45);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
 }
 
 .heading h1 {
-  margin: 14px 0;
-  font-size: clamp(32px, 6vw, 52px);
-  font-weight: 800;
-  line-height: 1.1;
-  background: linear-gradient(90deg, #bfdbfe, #a5b4fc, #d8b4fe);
+  margin: 18px 0;
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff, #a3a3a3, #ffffff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -40,29 +42,31 @@
 .heading p {
   max-width: 580px;
   margin: 0 auto;
-  color: #aab4cc;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 17px;
+  font-weight: 300;
   line-height: 1.7;
 }
 
 .form {
   padding: clamp(22px, 5vw, 48px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 22px;
-  background: rgba(12, 19, 43, 0.82);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(18px);
+  background: rgba(10, 10, 10, 0.85);
 }
 
 .section h2 {
   margin: 0;
-  color: #c7d2fe;
-  font-size: 22px;
-  font-weight: 750;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .sectionDescription {
-  margin: 8px 0 28px;
-  color: #94a3b8;
+  margin: 10px 0 30px;
+  color: rgba(255, 255, 255, 0.4);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -75,9 +79,9 @@
 }
 
 .field label {
-  color: #e2e8f0;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .field input,
@@ -85,31 +89,37 @@
 .field textarea {
   width: 100%;
   padding: 13px 14px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
   outline: none;
-  background: rgba(30, 41, 69, 0.72);
-  color: #f8fafc;
+  background: #0a0a0a;
+  color: #fff;
   font: inherit;
   font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #71809c;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .field select option {
-  background: #111a32;
-  color: #f8fafc;
+  background: #121212;
+  color: #fff;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.13);
+  border-color: #fff;
+  background: #111;
 }
 
 .field textarea {
@@ -118,45 +128,51 @@
 }
 
 .optional {
-  color: #8492ac;
+  color: rgba(255, 255, 255, 0.35);
   font-size: 12px;
 }
 
 .divider {
   height: 1px;
   margin: 38px 0;
-  background: rgba(148, 163, 184, 0.17);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .submitButton {
   width: 100%;
   margin-top: 12px;
-  padding: 15px 20px;
+  padding: 16px 20px;
   border: 0;
   border-radius: 11px;
-  background: linear-gradient(90deg, #2563eb, #6366f1, #8b5cf6);
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
+  background: linear-gradient(90deg, #ffffff, #d4d4d4, #ffffff);
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s, filter 0.2s;
+  transition: filter 0.3s, box-shadow 0.3s;
 }
 
-.submitButton:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.12);
+.submitButton:hover:not(:disabled) {
+  filter: brightness(0.95);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status {
   margin-top: 18px;
-  color: #86efac;
   text-align: center;
   font-size: 14px;
 }
 
 .privacyNote {
   margin-top: 22px;
-  color: #71809c;
+  color: rgba(255, 255, 255, 0.3);
   text-align: center;
   font-size: 12px;
 }

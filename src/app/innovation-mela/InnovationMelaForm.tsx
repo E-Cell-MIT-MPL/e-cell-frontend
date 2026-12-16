@@ -346,7 +346,7 @@ export default function InnovationMelaForm() {
           role="status"
           aria-live="polite"
           style={{
-            color: isSuccess ? "#16a34a" : "#dc2626",
+            color: isSuccess ? "#4ade80" : "#f87171",
           }}
         >
           {status}
