@@ -17,10 +17,7 @@ const supabase =
 
 const categories = [
   "Startup",
-  "MSME / Established Business",
   "Student Startup",
-  "Student Project",
-  "Research / Academic Project",
   "Individual Innovator",
   "Other",
 ];
