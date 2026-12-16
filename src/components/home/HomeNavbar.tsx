@@ -13,6 +13,7 @@ const navLinks = [
   { label: "Blogs", href: "/blog" },
   { label: "MES", href: "/mes" },
   { label: "Business Mandate", href: "/business-mandate" },
+  { label: "Innovation Mela", href: "/innovation-mela" },
 ] as const;
 
 export default function HomeNavbar() {
@@ -108,7 +109,7 @@ export default function HomeNavbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1 text-[13px] font-medium rounded-full transition-colors duration-150 ${
+                  className={`px-3 py-1 text-[13px] font-medium rounded-full whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? "text-white bg-white/[0.14]"
                       : "text-white/65 hover:text-white hover:bg-white/[0.08]"

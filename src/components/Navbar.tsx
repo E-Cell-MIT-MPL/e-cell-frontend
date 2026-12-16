@@ -14,6 +14,7 @@ const navLinks = [
   { label: "The Team", href: "/team" },
   { label: "MES", href: "/mes" },
   { label: "Business Mandate", href: "/business-mandate" },
+  { label: "Innovation Mela", href: "/innovation-mela" },
 ] as const;
 
 export default function Navbar({
@@ -113,14 +114,14 @@ export default function Navbar({
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all duration-200 ${isActive
+                  className={`relative px-3 py-1.5 text-[13px] font-medium rounded-full whitespace-nowrap transition-all duration-200 ${isActive
                       ? "text-white bg-white/[0.14] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
                       : "text-white/60 hover:text-white hover:bg-white/[0.08]"
                     }`}
