@@ -88,6 +88,7 @@ export default function InnovationMelaForm() {
       setIsSuccess(true);
       setStatus(
         "Your Innovation Mela registration has been submitted successfully!"
+
       );
 
       setForm(initialForm);
@@ -350,6 +351,13 @@ export default function InnovationMelaForm() {
           }}
         >
           {status}
+        </p>
+      )}
+            {isSuccess && (
+        <p className={styles.privacyNote}>
+          Submission of this form does not guarantee or confirm stall allocation at Innovation Mela.
+          All registrations will be reviewed by the E-Cell MIT Manipal team, and selected ventures
+          will be contacted directly with further details regarding their participation.
         </p>
       )}
 
