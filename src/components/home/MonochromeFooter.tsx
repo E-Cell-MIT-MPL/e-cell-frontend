@@ -41,6 +41,10 @@ const contactInfo = [
       { name: "Siddharth Pareekh", phone: "+91 77278 12825", id: "footer-contact-pro-head-3" },
     ],
   },
+  {
+    role: "Technical Head",
+    contacts: [{ name: "Sarthak Chaddha", phone: "+91 63064 53524", id: "footer-contact-tech-head" }],
+  },
 ];
 
 const socialLinks = [
