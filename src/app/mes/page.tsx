@@ -8,6 +8,7 @@ import MesNextEdition from "@/components/mes/MesNextEdition";
 import MesRecap from "@/components/mes/MesRecap";
 import MesEasterEgg from "@/components/mes/MesEasterEgg";
 import MesSoundtrack from "@/components/mes/MesSoundtrack";
+import MesOpening from "@/components/mes/opening/MesOpening";
 import MESFeatureCards from "@/components/MESFeatureCards";
 import EntrepreneurshipEcosystem from "@/components/EntrepreneurshipEcosystem";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -17,6 +18,7 @@ import {
   mesReelFrames,
   mesStats2026,
 } from "@/data/mesEvents";
+import { mesOpeningEditions } from "@/data/mesOpening";
 
 export const metadata: Metadata = {
   title: "MES 2027 | Manipal Entrepreneurship Summit - E-Cell MIT Manipal",
@@ -39,6 +41,7 @@ export default function MESPage() {
       <Navbar />
 
       <main className="relative">
+        <MesOpening editions={mesOpeningEditions} />
         <MesHero frames={mesReelFrames} />
         <MesNextEdition year={2027} />
 
