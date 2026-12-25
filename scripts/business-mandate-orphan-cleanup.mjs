@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-const cutoff = Date.parse("2027-01-11T00:00:00+05:30");
+const cutoff = Date.parse("2027-01-16T00:00:00+05:30");
 const minimumAge = 24 * 60 * 60 * 1000;
 const execute = process.argv.includes("--delete");
 if (execute && Date.now() < cutoff) throw new Error("Deletion is available only after the Round 1 deadline.");

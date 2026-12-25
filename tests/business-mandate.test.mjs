@@ -6,8 +6,8 @@ import { getSiteOrigin } from "../src/lib/site-origin.ts";
 import { getTeamUpdateRecipients } from "../src/lib/business-mandate/team-update-recipients.ts";
 
 test("Round 1 and registration cutoffs use the published IST dates", () => {
-  const roundOne = Date.parse("2027-01-10T18:30:00Z");
-  const registration = Date.parse("2026-12-25T18:30:00Z");
+  const roundOne = Date.parse("2027-01-15T18:30:00Z");
+  const registration = Date.parse("2026-12-30T18:30:00Z");
   assert.equal(roundOneSubmissionClosed(roundOne - 1), false);
   assert.equal(roundOneSubmissionClosed(roundOne), true);
   assert.equal(teamRegistrationClosed(registration - 1), false);

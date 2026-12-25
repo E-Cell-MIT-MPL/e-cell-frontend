@@ -28,7 +28,7 @@ const rounds = [
     mode: "ONLINE / BEFORE EVENT DAY",
     description:
       "Choose a problem statement and submit a pitch deck explaining the problem and your proposed solution.",
-    date: "10 JANUARY 2027",
+    date: "15 JANUARY 2027",
     venue: "Submit online",
   },
   {
@@ -59,13 +59,13 @@ const milestones = [
     detail: "The window opens for college student teams of three or four.",
   },
   {
-    date: "25 DEC 2026",
+    date: "30 DEC 2026",
     title: "Registrations close",
     iso: REGISTRATION_DEADLINE,
     detail: `Register your team by ${REGISTRATION_DEADLINE_LABEL}.`,
   },
   {
-    date: "10 JAN 2027",
+    date: "15 JAN 2027",
     title: "Pitch deck submissions close",
     iso: ROUND_ONE_DEADLINE,
     detail:
@@ -659,7 +659,7 @@ export default function MandateLanding() {
             </Link>
           </div>
           <p className="mt-4 text-xs text-white/40">
-            Registrations: 15–25 December 2026 · Organized by E-Cell MIT Manipal
+            Registrations: 15–30 December 2026 · Organized by E-Cell MIT Manipal
           </p>
         </Reveal>
       </section>

@@ -24,14 +24,14 @@ const templates: Array<{
     category: "problem_statements",
     title: "Official Round 1 Problem Statements Are Now Live",
     message:
-      "The official Business Mandate Round 1 problem statements have been posted! Open your Team Dashboard to review the case briefs, select your statement in the Submission tab, and submit your pitch deck (and optional 2-minute video) before 10 January 2027.",
+      "The official Business Mandate Round 1 problem statements have been posted! Open your Team Dashboard to review the case briefs, select your statement in the Submission tab, and submit your pitch deck (and optional 2-minute video) before 15 January 2027.",
   },
   {
     label: "Submission deadline reminder",
     category: "deadline",
     title: "Reminder: Round 1 Pitch Deck Deadline",
     message:
-      "A reminder to all registered teams to finalize and upload your PDF pitch deck (max 12 slides) and optional 2-minute video via your Team Dashboard before the 10 January 2027 deadline.",
+      "A reminder to all registered teams to finalize and upload your PDF pitch deck (max 12 slides) and optional 2-minute video via your Team Dashboard before the 15 January 2027 deadline.",
   },
   {
     label: "Results published",

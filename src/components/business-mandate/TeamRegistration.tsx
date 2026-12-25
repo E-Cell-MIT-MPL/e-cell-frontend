@@ -139,7 +139,7 @@ export default function TeamRegistration({ draft }: { draft?: RegistrationDraft 
           )}
         </form>
         <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-6 text-xs text-white/45">
-          <span>Registrations: 15–25 December 2026</span>
+          <span>Registrations: 15–30 December 2026</span>
           <Link
             href="/business-mandate/login"
             className="text-white hover:underline"
