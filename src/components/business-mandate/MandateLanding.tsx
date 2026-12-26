@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { REGISTRATION_DEADLINE, REGISTRATION_DEADLINE_LABEL } from "@/lib/business-mandate/registration";
-import { ROUND_ONE_DEADLINE, ROUND_ONE_DEADLINE_LABEL } from "@/lib/business-mandate/round-one";
+import {
+  ROUND_ONE_DEADLINE,
+  ROUND_ONE_DEADLINE_LABEL,
+  ROUND_ONE_RESULTS_DATE,
+  ROUND_ONE_RESULTS_DATE_LABEL,
+} from "@/lib/business-mandate/round-one";
 import {
   AnimatePresence,
   motion,
@@ -72,9 +77,9 @@ const milestones = [
       `Round 1 is online. Submit your pitch deck by ${ROUND_ONE_DEADLINE_LABEL}.`,
   },
   {
-    date: "15 JAN 2027",
+    date: ROUND_ONE_RESULTS_DATE_LABEL.toUpperCase(),
     title: "Round 1 results",
-    iso: "2027-01-15T00:00:00+05:30",
+    iso: ROUND_ONE_RESULTS_DATE,
     detail:
       "Teams can check whether they have qualified for the offline rounds on their dashboard.",
   },
