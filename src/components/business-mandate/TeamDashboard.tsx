@@ -22,7 +22,11 @@ import {
   Upload,
 } from "lucide-react";
 import { finalizeRoundOneSubmission } from "@/app/business-mandate/dashboard/action";
-import { ROUND_ONE_DEADLINE_LABEL, roundOneSubmissionClosed } from "@/lib/business-mandate/round-one";
+import {
+  ROUND_ONE_DEADLINE_LABEL,
+  ROUND_ONE_RESULTS_DATE_LABEL,
+  roundOneSubmissionClosed,
+} from "@/lib/business-mandate/round-one";
 import { createClient } from "@/lib/supabase/client";
 import {
   DECK_MAX_BYTES,
@@ -1085,7 +1089,7 @@ export default function TeamDashboard({
             {teamId && roundOneResult === "pending" && (
               <p className="mt-4 text-sm text-white/70">
                 Your result will appear here once published. Round 1 results are
-                scheduled for 15 January 2027.
+                scheduled for {ROUND_ONE_RESULTS_DATE_LABEL}.
               </p>
             )}
             {roundOneResult === "qualified" && (
