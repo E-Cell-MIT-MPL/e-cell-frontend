@@ -13,6 +13,7 @@ import MESFeatureCards from "@/components/MESFeatureCards";
 import EntrepreneurshipEcosystem from "@/components/EntrepreneurshipEcosystem";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParticleField from "@/components/ParticleField";
+import MesCountdown from "@/components/mes/MesCountdown";
 import {
   mesEventGroups2026,
   mesReelFrames,
@@ -44,6 +45,8 @@ export default function MESPage() {
         <MesOpening editions={mesOpeningEditions} />
         <MesHero frames={mesReelFrames} />
         <MesNextEdition year={2027} />
+
+        <MesCountdown />
 
         <MesRecap
           year={2026}
