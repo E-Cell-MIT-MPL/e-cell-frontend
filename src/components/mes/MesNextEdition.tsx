@@ -71,8 +71,8 @@ export default function MesNextEdition({ year = 2027 }: MesNextEditionProps) {
         </div>
 
         <p className="max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
-          Bigger stages, sharper competitions, louder nights. Dates and lineup
-          drop soon. Until then, here&apos;s the bar {year - 1} set.
+          Bigger stages, sharper competitions, louder nights. Lineup details
+drop soon. Until then, here&apos;s the bar {year - 1} set.
         </p>
       </motion.div>
     </section>
