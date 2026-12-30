@@ -287,6 +287,7 @@ export function createMesOpeningFilm(
       c.width = Math.round(W * r);
       c.height = Math.round(H * r);
     });
+    tiles = null; // resizing wiped the frozen frame; rebuild it at the new size
     ctx.font = FONT(100);
     const m = ctx.measureText("MES");
     const mesL = m.actualBoundingBoxLeft || 0,
@@ -384,6 +385,16 @@ export function createMesOpeningFilm(
       },
       stroke: Math.max(1, fs * 0.006),
     };
+  }
+
+  /* Clears every device pixel. With fractional display scaling, W × H can end
+     partway through the last row and column; clearing only that far leaves
+     colour building up there as a visible line. */
+  function wipe(c: CanvasRenderingContext2D) {
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+    c.restore();
   }
 
   function stepAt(t: number): Step | null {
@@ -666,7 +677,7 @@ export function createMesOpeningFilm(
     // typography layer: letters and digits filled, then the photos clipped inside
     lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     lctx.globalCompositeOperation = "source-over";
-    lctx.clearRect(0, 0, W, H);
+    wipe(lctx);
     lctx.font = FONT(l.fs);
     lctx.fillStyle = "#fff";
     lctx.textAlign = "start";
@@ -694,7 +705,7 @@ export function createMesOpeningFilm(
     lctx.globalCompositeOperation = "source-over";
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    wipe(ctx);
     // warmth behind the word
     const amb = ctx.createRadialGradient(
       cx,
@@ -840,7 +851,7 @@ export function createMesOpeningFilm(
       cy = H / 2,
       unit = Math.min(W, H);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    wipe(ctx);
     const squeeze = 1 - 0.07 * easeInOut(range(u, 0, 0.3));
     const streaks = new Path2D();
     for (const p of tiles || []) {
@@ -1023,7 +1034,7 @@ export function createMesOpeningFilm(
           implode(t);
         } else {
           ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-          ctx.clearRect(0, 0, W, H);
+          wipe(ctx);
           if (t < T_END) burstFrame(t);
         }
         // hand over to the star
@@ -1040,7 +1051,7 @@ export function createMesOpeningFilm(
         if (t >= T_END) finish();
       } else if (ready) {
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        ctx.clearRect(0, 0, W, H);
+        wipe(ctx);
         star(clock);
       }
     }
