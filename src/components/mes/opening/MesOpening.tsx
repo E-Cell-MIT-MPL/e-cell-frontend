@@ -96,6 +96,12 @@ export default function MesOpening({
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full"
+        style={{
+          // fade out with the section background, so the film has no bottom edge
+          maskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000 72%, transparent 100%)",
+        }}
         aria-hidden="true"
       />
 
